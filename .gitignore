@@ -6,3 +6,18 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Hardhat / build artifacts
+artifacts/
+cache/
+coverage/
+
+# OS / editor junk
+.DS_Store
+.vscode/

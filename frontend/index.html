@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Cronos x402 Spending Wallet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 3rem 0;
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #a0aec0;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 48px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #002d74 0%, #1a5fb4 100%);
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(26, 95, 180, 0.4);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(229, 62, 62, 0.4);
+    }
+
+    .btn-small {
+      padding: 10px 24px;
+      font-size: 0.9rem;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .wallet-text {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: #718096;
+    }
+
+    #walletAddress {
+      color: #667eea;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+    }
+
+    .loading {
+      color: #a0aec0;
+      font-style: italic;
+      margin-top: 1rem;
+    }
+
+    .app {
+      display: none;
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .header h2 {
+      font-size: 2rem;
+      color: #e2e8f0;
+    }
+
+    .wallet-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #a0aec0;
+      font-size: 0.95rem;
+    }
+
+    .wallet-badge {
+      background: rgba(102, 126, 234, 0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: 'Courier New', monospace;
+      color: #667eea;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      color: #cbd5e0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #a0aec0;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .info-box {
+      background: rgba(102, 126, 234, 0.1);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+
+    .info-box p {
+      color: #a0aec0;
+      font-size: 0.9rem;
+      margin: 0.5rem 0;
+    }
+
+    .info-box strong {
+      color: #667eea;
+      font-family: 'Courier New', monospace;
+    }
+
+    .status {
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .status.success {
+      background: rgba(72, 187, 120, 0.15);
+      border: 1px solid rgba(72, 187, 120, 0.4);
+      color: #9ae6b4;
+    }
+
+    .status.error {
+      background: rgba(245, 101, 101, 0.15);
+      border: 1px solid rgba(245, 101, 101, 0.4);
+      color: #fc8181;
+    }
+
+    .info-text {
+      font-size: 0.85rem;
+      color: #718096;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 1.5rem 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #718096;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+    }
+
+    .highlight {
+      color: #48bb78 !important;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <section id="landing" class="hero">
+      <h1>Cronos x402 Wallet</h1>
+      <p class="subtitle">Programmable spending limits for autonomous agents</p>
+
+      <button class="btn-primary" onclick="connect()" id="connectBtn">Connect Wallet</button>
+
+      <button class="btn-secondary" onclick="addCronosNetwork()">
+        Add Cronos Network to MetaMask
+      </button>
+
+      <p class="wallet-text">
+        Connected wallet: <span id="walletAddress">Not connected</span>
+      </p>
+      <p id="loadingStatus" class="loading">Loading Ethers.js...</p>
+    </section>
+
+    <section id="app" class="app">
+      <div class="header">
+        <h2>Wallet Dashboard</h2>
+        <div class="wallet-info">
+          <span>Connected:</span>
+          <span class="wallet-badge" id="connectedAddress">0x...</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Agent Configuration Card -->
+        <div class="card">
+          <h3><span class="card-icon">⚙️</span> Configure Agent</h3>
+
+          <div class="input-group">
+            <label class="input-label">Agent Address</label>
+            <input type="text" id="agentAddress" placeholder="0x..." />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Total Allowance (CRO)</label>
+            <input type="number" id="totalAllowance" placeholder="10.0" step="0.001" min="0" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Max Per Transaction (CRO)</label>
+            <input type="number" id="maxPerTx" placeholder="2.0" step="0.001" min="0" />
+          </div>
+
+          <button class="btn-primary" style="width: 100%;" onclick="setAgentAllowance()">
+            Set Agent Configuration
+          </button>
+
+          <p class="info-text">
+            💡 Configure an AI agent with spending limits. The agent can make payments up to the max per transaction
+            limit, within the total allowance budget.
+          </p>
+        </div>
+
+        <!-- Agent Info Card -->
+        <div class="card">
+          <h3><span class="card-icon">📊</span> Agent Status</h3>
+
+          <div class="info-box">
+            <p>Current Agent: <strong id="currentAgent">Not configured</strong></p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-label">Total Allowance</div>
+              <div class="stat-value" id="totalAllowanceDisplay">0 CRO</div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">Remaining</div>
+              <div class="stat-value highlight" id="remainingAllowanceDisplay">0 CRO</div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">Max Per Tx</div>
+              <div class="stat-value" id="maxPerTxDisplay">0 CRO</div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-label">Contract Balance</div>
+              <div class="stat-value" id="contractBalance">0 CRO</div>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-small" style="width: 100%; margin-top: 1rem;" onclick="refreshAgentInfo()">
+            🔄 Refresh Info
+          </button>
+
+          <div class="divider"></div>
+
+          <button class="btn-danger" style="width: 100%;" onclick="revokeAgent()">
+            🚫 Revoke Agent Access
+          </button>
+
+          <p class="info-text">
+            ⚠️ Revoke will immediately stop the agent from making any payments
+          </p>
+        </div>
+
+        <!-- Agent Payment Card -->
+        <div class="card">
+          <h3><span class="card-icon">💸</span> Agent Payment</h3>
+
+          <div class="input-group">
+            <label class="input-label">Recipient Address</label>
+            <input type="text" id="payeeAddress" placeholder="0x..." />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Payment Amount (CRO)</label>
+            <input type="number" id="paymentAmount" placeholder="1.0" step="0.001" min="0" />
+          </div>
+
+          <button class="btn-primary" style="width: 100%;" onclick="makePayment()">
+            Send Payment
+          </button>
+
+          <p class="info-text">
+            🤖 This function must be called by the configured agent address. The payment must be within the max per
+            transaction limit and remaining allowance.
+          </p>
+        </div>
+
+        <!-- Fund Contract Card -->
+        <div class="card">
+          <h3><span class="card-icon">💰</span> Fund Contract</h3>
+
+          <div class="input-group">
+            <label class="input-label">Amount to Deposit (CRO)</label>
+            <input type="number" id="depositAmount" placeholder="5.0" step="0.001" min="0" />
+          </div>
+
+          <button class="btn-primary" style="width: 100%;" onclick="depositFunds()">
+            Deposit CRO
+          </button>
+
+          <p class="info-text">
+            💳 Deposit CRO to fund the contract so the agent can make payments
+          </p>
+        </div>
+      </div>
+
+      <div id="statusMessage"></div>
+    </section>
+  </div>
+
+  <!-- Load Ethers.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+
+  <script>
+    let provider;
+    let signer;
+    let contract;
+    let userAddress;
+
+    // IMPORTANT: Replace with your deployed contract address
+    const CONTRACT_ADDRESS = "0xD3e45Fdbe76735cDcfCD0e6D386b62C84D54720c";
+
+
+    const ABI = [
+      {
+        "inputs": [],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "agent",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "totalAllowance",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "maxPerTx",
+            "type": "uint256"
+          }
+        ],
+        "name": "AgentConfigured",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address payable",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "agentPay",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "agent",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "AgentPayment",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "agent",
+            "type": "address"
+          }
+        ],
+        "name": "AgentRevoked",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "FundsDeposited",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "FundsWithdrawn",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "revokeAgent",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_agent",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "_totalAllowance",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "_maxPerTx",
+            "type": "uint256"
+          }
+        ],
+        "name": "setAgent",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "transferOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "stateMutability": "payable",
+        "type": "fallback"
+      },
+      {
+        "inputs": [],
+        "name": "withdraw",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "withdrawAmount",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "stateMutability": "payable",
+        "type": "receive"
+      },
+      {
+        "inputs": [],
+        "name": "agent",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getAgentInfo",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "_agent",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "_totalAllowance",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "_remainingAllowance",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "_maxPerTx",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getBalance",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_address",
+            "type": "address"
+          }
+        ],
+        "name": "isAgent",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "maxPerTx",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "remainingAllowance",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "totalAllowance",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      }
+    ]
+
+    // Wait for ethers to load
+    function checkEthers() {
+      if (typeof ethers !== 'undefined') {
+        console.log('✓ Ethers.js loaded successfully, version:', ethers.version);
+        document.getElementById('loadingStatus').textContent = '✓ Ready to connect';
+        document.getElementById('loadingStatus').style.color = '#48bb78';
+        document.getElementById('connectBtn').disabled = false;
+        return true;
+      }
+      return false;
+    }
+
+    // Check immediately
+    if (!checkEthers()) {
+      window.addEventListener('load', function () {
+        setTimeout(() => {
+          if (!checkEthers()) {
+            console.error('✗ Ethers.js failed to load');
+            document.getElementById('loadingStatus').textContent = '✗ Error loading Ethers.js. Please refresh.';
+            document.getElementById('loadingStatus').style.color = '#f56565';
+          }
+        }, 1000);
+      });
+    }
+
+    // Add Cronos Network to MetaMask
+    async function addCronosNetwork() {
+      if (!window.ethereum) {
+        alert("Please install MetaMask first!\n\nVisit: https://metamask.io");
+        return;
+      }
+
+      try {
+        await window.ethereum.request({
+          method: 'wallet_addEthereumChain',
+          params: [{
+            chainId: '0x152', // 338
+            chainName: 'Cronos Testnet',
+            nativeCurrency: {
+              name: 'Cronos',
+              symbol: 'TCRO',
+              decimals: 18
+            },
+            rpcUrls: ['https://evm-t3.cronos.org'],
+            blockExplorerUrls: ['https://explorer.cronos.org/testnet']
+          }]
+        });
+        alert('✓ Cronos Testnet added successfully!\n\nYou can now connect your wallet.');
+      } catch (error) {
+        console.error('Error adding network:', error);
+        if (error.code === 4001) {
+          alert('Network addition cancelled by user');
+        } else {
+          alert('Error adding Cronos network: ' + error.message);
+        }
+      }
+    }
+
+    async function connect() {
+      try {
+        console.log("Attempting to connect wallet...");
+
+        if (typeof ethers === 'undefined') {
+          throw new Error('Ethers.js is not loaded. Please refresh the page.');
+        }
+
+        if (!window.ethereum) {
+          alert("Please install MetaMask!\n\nVisit: https://metamask.io");
+          return;
+        }
+
+        console.log("MetaMask detected, requesting accounts...");
+
+        const connectBtn = document.getElementById('connectBtn');
+        connectBtn.disabled = true;
+        connectBtn.textContent = 'Connecting...';
+
+        let accounts;
+        try {
+          accounts = await window.ethereum.request({
+            method: "eth_requestAccounts"
+          });
+        } catch (err) {
+          console.error("User rejected connection:", err);
+          connectBtn.disabled = false;
+          connectBtn.textContent = 'Connect Wallet';
+          if (err.code === 4001) {
+            alert('Connection rejected. Please approve the connection in MetaMask.');
+          }
+          throw err;
+        }
+
+        if (!accounts || accounts.length === 0) {
+          throw new Error('No accounts found. Please unlock MetaMask.');
+        }
+
+        provider = new ethers.providers.Web3Provider(window.ethereum, "any");
+        await provider.ready;
+
+        signer = provider.getSigner();
+        userAddress = await signer.getAddress();
+        console.log("✓ Connected address:", userAddress);
+
+        const network = await provider.getNetwork();
+        console.log("✓ Network:", network.name, "Chain ID:", network.chainId);
+
+        if (network.chainId !== 338) {
+          const switchNetwork = confirm(
+            `You're on ${network.name} (Chain ID: ${network.chainId})\n\n` +
+            `This dApp requires Cronos Testnet (Chain ID 338).\n\n` +
+            `Switch to Cronos Testnet?`
+          );
+
+          if (switchNetwork) {
+            try {
+              await window.ethereum.request({
+                method: 'wallet_switchEthereumChain',
+                params: [{ chainId: '0x152' }],
+              });
+              location.reload();
+              return;
+            } catch (switchError) {
+              if (switchError.code === 4902) {
+                alert('Cronos Testnet not found. Please add it using the button above.');
+              }
+              console.error('Network switch error:', switchError);
+            }
+          }
+        }
+
+        document.getElementById("walletAddress").innerText =
+          userAddress.slice(0, 6) + "..." + userAddress.slice(-4);
+
+        document.getElementById("connectedAddress").innerText =
+          userAddress.slice(0, 6) + "..." + userAddress.slice(-4);
+
+        contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
+
+        document.getElementById("landing").style.display = "none";
+        document.getElementById("app").style.display = "block";
+
+        showStatus(`✓ Connected! Network: ${network.name} (Chain ID: ${network.chainId})`, 'success');
+
+        window.ethereum.on('accountsChanged', handleAccountChange);
+        window.ethereum.on('chainChanged', () => location.reload());
+
+        await refreshAgentInfo();
+
+      } catch (error) {
+        console.error("✗ Connection error:", error);
+
+        const connectBtn = document.getElementById('connectBtn');
+        connectBtn.disabled = false;
+        connectBtn.textContent = 'Connect Wallet';
+
+        if (error.code === 4001) {
+          showStatus('Connection rejected', 'error');
+        } else if (error.code === -32002) {
+          showStatus('Check MetaMask for pending connection request', 'error');
+        } else {
+          showStatus('Error: ' + error.message, 'error');
+        }
+      }
+    }
+
+    async function setAgentAllowance() {
+      try {
+        const agentAddr = document.getElementById('agentAddress').value.trim();
+        const totalAllow = document.getElementById('totalAllowance').value;
+        const maxTx = document.getElementById('maxPerTx').value;
+
+        if (!agentAddr || !totalAllow || !maxTx) {
+          alert('Please fill in all fields');
+          return;
+        }
+
+        if (!ethers.utils.isAddress(agentAddr)) {
+          alert('Invalid agent address');
+          return;
+        }
+
+        const totalAllowanceWei = ethers.utils.parseEther(totalAllow);
+        const maxPerTxWei = ethers.utils.parseEther(maxTx);
+
+        if (parseFloat(maxTx) > parseFloat(totalAllow)) {
+          alert('Max per transaction cannot exceed total allowance');
+          return;
+        }
+
+        showStatus('⏳ Configuring agent... Confirm in MetaMask', 'success');
+
+        const tx = await contract.setAgent(agentAddr, totalAllowanceWei, maxPerTxWei);
+        showStatus('⏳ Transaction sent. Waiting for confirmation...', 'success');
+
+        await tx.wait();
+        showStatus(`✓ Agent configured!\n${agentAddr.slice(0, 10)}... can now spend up to ${maxTx} CRO per tx (total: ${totalAllow} CRO)`, 'success');
+
+        document.getElementById('agentAddress').value = '';
+        document.getElementById('totalAllowance').value = '';
+        document.getElementById('maxPerTx').value = '';
+
+        await refreshAgentInfo();
+
+      } catch (error) {
+        console.error('✗ Error:', error);
+        if (error.code === 4001) {
+          showStatus('Transaction rejected', 'error');
+        } else {
+          showStatus('Error: ' + (error.reason || error.message), 'error');
+        }
+      }
+    }
+
+    async function revokeAgent() {
+      try {
+        const confirmed = confirm('Revoke agent access? This will immediately stop all agent payments.');
+        if (!confirmed) return;
+
+        showStatus('⏳ Revoking agent... Confirm in MetaMask', 'success');
+
+        const tx = await contract.revokeAgent();
+        showStatus('⏳ Transaction sent...', 'success');
+
+        await tx.wait();
+        showStatus('✓ Agent revoked successfully!', 'success');
+
+        await refreshAgentInfo();
+
+      } catch (error) {
+        console.error('✗ Error:', error);
+        if (error.code === 4001) {
+          showStatus('Transaction rejected', 'error');
+        } else {
+          showStatus('Error: ' + (error.reason || error.message), 'error');
+        }
+      }
+    }
+
+    async function makePayment() {
+      try {
+        const payeeAddr = document.getElementById('payeeAddress').value.trim();
+        const amount = document.getElementById('paymentAmount').value;
+
+        if (!payeeAddr || !amount) {
+          alert('Please fill in all fields');
+          return;
+        }
+
+        if (!ethers.utils.isAddress(payeeAddr)) {
+          alert('Invalid payee address');
+          return;
+        }
+
+        const paymentWei = ethers.utils.parseEther(amount);
+
+        showStatus('⏳ Processing payment... Confirm in MetaMask', 'success');
+
+        const tx = await contract.agentPay(payeeAddr, paymentWei);
+        showStatus('⏳ Transaction sent...', 'success');
+
+        await tx.wait();
+        showStatus(`✓ Payment sent! ${amount} CRO → ${payeeAddr.slice(0, 10)}...`, 'success');
+
+        document.getElementById('payeeAddress').value = '';
+        document.getElementById('paymentAmount').value = '';
+
+        await refreshAgentInfo();
+
+      } catch (error) {
+        console.error('✗ Payment error:', error);
+        if (error.code === 4001) {
+          showStatus('Transaction rejected', 'error');
+        } else if (error.message.includes('Not agent')) {
+          showStatus('Error: Only the configured agent can make payments', 'error');
+        } else if (error.message.includes('Exceeds per-tx limit')) {
+          showStatus('Error: Payment exceeds max per transaction limit', 'error');
+        } else if (error.message.includes('Exceeds allowance')) {
+          showStatus('Error: Payment exceeds remaining allowance', 'error');
+        } else {
+          showStatus('Error: ' + (error.reason || error.message), 'error');
+        }
+      }
+    }
+
+    async function depositFunds() {
+      try {
+        const amount = document.getElementById('depositAmount').value;
+
+        if (!amount || parseFloat(amount) <= 0) {
+          alert('Please enter a valid amount');
+          return;
+        }
+
+        const amountWei = ethers.utils.parseEther(amount);
+
+        showStatus('⏳ Depositing funds... Confirm in MetaMask', 'success');
+
+        const tx = await signer.sendTransaction({
+          to: CONTRACT_ADDRESS,
+          value: amountWei
+        });
+
+        showStatus('⏳ Transaction sent...', 'success');
+
+        await tx.wait();
+        showStatus(`✓ Deposited ${amount} CRO to contract!`, 'success');
+
+        document.getElementById('depositAmount').value = '';
+
+        await refreshAgentInfo();
+
+      } catch (error) {
+        console.error('✗ Deposit error:', error);
+        if (error.code === 4001) {
+          showStatus('Transaction rejected', 'error');
+        } else {
+          showStatus('Error: ' + (error.reason || error.message), 'error');
+        }
+      }
+    }
+
+    async function refreshAgentInfo() {
+      try {
+        const agentAddr = await contract.agent();
+        const totalAllow = await contract.totalAllowance();
+        const remaining = await contract.remainingAllowance();
+        const maxTx = await contract.maxPerTx();
+        const balance = await provider.getBalance(CONTRACT_ADDRESS);
+
+        if (agentAddr === ethers.constants.AddressZero) {
+          document.getElementById('currentAgent').textContent = 'Not configured';
+          document.getElementById('currentAgent').style.color = '#718096';
+          document.getElementById('totalAllowanceDisplay').textContent = '0 CRO';
+          document.getElementById('remainingAllowanceDisplay').textContent = '0 CRO';
+          document.getElementById('maxPerTxDisplay').textContent = '0 CRO';
+        } else {
+          document.getElementById('currentAgent').textContent =
+            agentAddr.slice(0, 8) + '...' + agentAddr.slice(-6);
+          document.getElementById('currentAgent').style.color = '#667eea';
+          document.getElementById('totalAllowanceDisplay').textContent =
+            ethers.utils.formatEther(totalAllow) + ' CRO';
+          document.getElementById('remainingAllowanceDisplay').textContent =
+            ethers.utils.formatEther(remaining) + ' CRO';
+          document.getElementById('maxPerTxDisplay').textContent =
+            ethers.utils.formatEther(maxTx) + ' CRO';
+        }
+
+        document.getElementById('contractBalance').textContent =
+          ethers.utils.formatEther(balance) + ' CRO';
+
+      } catch (error) {
+        console.error('Error fetching agent info:', error);
+      }
+    }
+
+    function showStatus(message, type) {
+      const statusDiv = document.getElementById('statusMessage');
+      statusDiv.innerHTML = `<div class="status ${type}">${message.replace(/\n/g, '<br>')}</div>`;
+
+      if (type === 'success') {
+        setTimeout(() => {
+          statusDiv.innerHTML = '';
+        }, 10000);
+      }
+    }
+
+    function handleAccountChange(accounts) {
+      if (accounts.length === 0) {
+        showStatus('Wallet disconnected. Refreshing...', 'error');
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        location.reload();
+      }
+    }
+  </script>
+
+</body>
+
+</html>
