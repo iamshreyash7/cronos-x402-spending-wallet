@@ -1,102 +1,95 @@
-# 🎬 x402 Payment Platform
+Cronos x402 Spending-Limit Wallet 💳
 
-A modern **movie streaming demo** built with seamless **x402 payment integration**.  
-Users can easily unlock and watch premium video content through secure, on-chain payments powered by **x402**.
+A minimal demonstration of x402-style programmable payments adapted for Cronos EVM, showing how delegated agents can execute on-chain payments securely within predefined spending limits.
 
-This project demonstrates a complete payment flow — from checkout to video access — with both backend and frontend designed for clarity, performance, and security.
+⸻
 
----
+🚨 Problem
 
-## 🚀 Features Overview
+Autonomous agents, services, and applications often need to execute on-chain payments.
+Giving full wallet access is unsafe ⚠️, while manual approvals break automation and scalability.
 
-### 🖥 Backend
-- Lightweight **Express.js** server using `x402-express` middleware  
-- **Paywalled route** to restrict premium video access  
-- **Secure transaction verification** through x402 API  
-- Integrated with **Base Sepolia testnet** for development and testing  
-- Clean, modular structure for quick customization  
+There is a strong need for programmable payment authorization that enables autonomy without compromising user funds.
 
-### 💎 Frontend
-- **Sleek, gradient-based UI** with fluid animations  
-- **Fully responsive design**, optimized for all screen sizes  
-- **Real-time payment flow** with progress indicators  
-- **Premium player interface** that unlocks content post-payment  
-- **Consistent navigation bar** featuring x402 brand elements  
-- **Elegant footer** with socials, quick links, and resources  
-- **Font Awesome icons** for visual enhancement  
-- **SEO-friendly meta tags** (OpenGraph + Twitter Cards)  
-- **Custom favicon** and clean layout for brand identity  
+⸻
 
----
+✅ Solution
 
-## ⚙️ Prerequisites
+This project implements a spending-limit based programmable wallet where a user can authorize an external agent to execute payments under strict constraints.
 
-- Node.js **v22+**  
-- EVM-compatible wallet with **Base Sepolia USDC**
+The wallet enforces:
+	•	👤 Who can spend (authorized agent)
+	•	💰 How much can be spent per transaction
+	•	🛑 Instant revocation by the owner
 
----
+This enables safe, automated, and agent-driven payments.
 
-## 🧩 Getting Started
+⸻
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/michalstefanow/solana-x402-payment.git
-   cd solana-x402-payment
-   ```
+🔄 How It Works
+	1.	The user deploys and funds the wallet contract
+	2.	The user assigns an agent address and a maximum spending limit
+	3.	The agent executes payments only within the allowed limit
+	4.	The user can revoke the agent at any time
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+This design cleanly separates payment authorization from payment execution 🔐.
 
-3. **Configure environment**
-   - Rename `.env.local` → `.env`
-   - Add your details:
-     ```bash
-     WALLET_ADDRESS=your_ethereum_wallet_address
-     NODE_ENV=development
-     PORT=402
-     ```
+⸻
 
-4. **Fund your wallet (Base Sepolia)**
-   - Visit [https://faucet.circle.com/](https://faucet.circle.com/)
-   - Select *Base Sepolia*
-   - Request **test USDC**
+🔗 x402 Relevance
 
-5. **Run the development server**
-   ```bash
-   npm run dev
-   ```
+This implementation follows the x402 payment model by decoupling authorization logic from execution logic.
 
-6. **Access the app**
-   - Visit [http://localhost:402](http://localhost:402)
+Instead of granting full wallet control, users define programmable payment rules, while agents can only execute payments that satisfy those rules. This pattern is well-suited for autonomous services, APIs, and future AI-powered payment systems 🤖.
 
----
+⸻
 
-## 🔐 How Payment Flow Works
+📜 Smart Contract Overview
 
-1. The server applies `x402-express` middleware on the `/authenticate` route.  
-2. When a visitor tries to access premium content, they must complete payment through the x402 gateway.  
-3. After a successful transaction, they’re redirected to `/video-content`, where the exclusive video is served securely.  
+The core contract is SpendingLimitWallet.sol, which includes:
+	•	Owner-controlled agent assignment
+	•	Per-transaction spending limit enforcement
+	•	Secure native token transfers
+	•	Emergency agent revocation
 
----
+The contract is intentionally minimal to clearly demonstrate x402 concepts in a hackathon-friendly MVP.
 
-## 🌐 Live Demo
+⸻
 
-👉 [x402 Demo](https://x402.moonsat.space/)
+🛠 What I Built / Modified
 
----
+For the Cronos x402 PayTech Hackathon, this project adapts and simplifies an existing x402 payment reference implementation with the following contributions:
+	•	Adapted the x402 payment flow for Cronos EVM
+	•	Added a spending-limit based delegated wallet smart contract
+	•	Simplified the architecture for a solo-builder MVP
+	•	Refactored documentation for clarity and evaluation
 
-## 🧠 Customization Guide
+⸻
 
-- **Change video price:** Edit the `price` variable in `api/index.js`.  
-- **Replace video file:** Update the video source path in `public/video-content.html`.  
-- **Deploy to Base Mainnet:**  
-  - Adjust the network configuration in `api/index.js`.  
-  - Use valid CDP API keys and the appropriate facilitator.
+🚀 Deployment
 
----
+The SpendingLimitWallet contract can be deployed on Cronos EVM using tools such as Remix or Hardhat.
+A sample deployment can be used to demonstrate agent-based payment execution.
 
-## 📞 Contact
+⸻
 
-**Telegram:** [@MoonEagle](https://t.me/mooneagle1_1)
+📌 Attribution
+
+This project is based on the open-source repository:
+
+https://github.com/Now-Or-Never/solana-x402-payment
+
+Original authors: Now-Or-Never / solship
+License: MIT
+
+The original implementation was adapted and modified for the Cronos x402 PayTech Hackathon.
+
+⸻
+
+🌱 Future Improvements
+	•	ERC20 token support
+	•	Daily or time-based spending limits
+	•	Signature-based x402 payment policies
+	•	AI-powered autonomous payment agents
+	•	Frontend dashboard for agent management
+
