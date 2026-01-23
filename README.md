@@ -282,3 +282,11 @@ MIT License
 
 
 Built with ❤️ for the Cronos blockchain ecosystem
+
+## 👤 Author
+
+**Shreyash**
+- GitHub: [@iamshreyash7](https://github.com/iamshreyash7)
+- Website: [Your Portfolio URL]
+
+---
