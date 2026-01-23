@@ -2,6 +2,21 @@
 
 A programmable spending wallet for autonomous AI agents on the Cronos blockchain. This smart contract system allows users to delegate spending authority to AI agents with customizable limits and constraints.
 
+## 🌐 Live Demo
+
+**🚀 Try it live**: [https://cronos-x402-spending-wallet.vercel.app/](https://cronos-x402-spending-wallet.vercel.app/)
+
+**📜 Smart Contract**: [View on Cronos Testnet Explorer](https://explorer.cronos.org/testnet/address/0xD3e45Fdbe76735cDcfCD0e6D386b62C84D54720c)
+
+### Quick Start Guide
+1. Visit the [live demo](https://cronos-x402-spending-wallet.vercel.app/)
+2. Click "Add Cronos Network to MetaMask"
+3. Click "Connect Wallet"
+4. Get testnet TCRO from [Cronos Faucet](https://cronos.org/faucet)
+5. Start configuring your AI agent!
+
+---
+
 ## 🌟 Features
 
 - **Programmable Spending Limits**: Set total allowance and per-transaction limits for AI agents
@@ -89,92 +104,52 @@ sequenceDiagram
     Contract-->>Dashboard: AgentRevoked Event
 ```
 
-### Smart Contract (`SpendingWallet.sol`)
-
-The core smart contract provides:
-- Owner-controlled agent configuration
-- Allowance-based spending system
-- Per-transaction limits
-- Instant revocation capabilities
-- Direct CRO deposit support
-
-### Frontend (`index.html`)
-
-A modern, responsive web interface featuring:
-- Wallet connection via MetaMask
-- Agent configuration panel
-- Real-time status monitoring
-- Payment execution interface
-- Contract funding functionality
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- [MetaMask](https://metamask.io) browser extension
-- Cronos Testnet TCRO tokens (get from [Cronos Faucet](https://cronos.org/faucet))
-
-### Deployment
-
-1. **Deploy the Smart Contract**
-   ```bash
-   # Using Remix IDE or Hardhat
-   # Deploy SpendingWallet.sol to Cronos Testnet
-   ```
-
-2. **Update Contract Address**
-   ```javascript
-   // In index.html, update the CONTRACT_ADDRESS
-   const CONTRACT_ADDRESS = "YOUR_DEPLOYED_CONTRACT_ADDRESS";
-   ```
-
-3. **Launch the Frontend**
-   ```bash
-   # Serve the HTML file locally
-   python -m http.server 5500
-   # Or use any local server
-   ```
-
-4. **Access the Application**
-   ```
-   http://localhost:5500/index.html
-   ```
-
-## 📖 Usage Guide
+## 📖 How to Use
 
 ### 1. Connect Your Wallet
 
+- Visit the [live app](https://cronos-x402-spending-wallet.vercel.app/)
 - Click "Connect Wallet" button
 - Approve MetaMask connection
 - Ensure you're on Cronos Testnet (Chain ID: 338)
 
 ### 2. Configure an AI Agent
 
-- Enter the agent's wallet address
-- Set total allowance (e.g., 10 CRO)
-- Set max per transaction (e.g., 2 CRO)
-- Click "Set Agent Configuration"
-- Confirm the transaction in MetaMask
+**Important**: Use two different MetaMask accounts:
+- **Account 1**: Owner (controls the wallet)
+- **Account 2**: Agent (has limited spending power)
+
+Steps:
+1. Connect with Account 1 (Owner)
+2. Enter Account 2's address as the agent
+3. Set total allowance (e.g., 10 CRO)
+4. Set max per transaction (e.g., 2 CRO)
+5. Click "Set Agent Configuration"
+6. Confirm the transaction in MetaMask
 
 ### 3. Fund the Contract
 
-- Enter the amount to deposit
+- Enter the amount to deposit (e.g., 15 CRO)
 - Click "Deposit CRO"
 - Confirm the transaction
 
 ### 4. Agent Makes Payments
 
-The configured agent can now:
-- Call `agentPay(address to, uint256 amount)` function
-- Send payments up to the max per transaction limit
-- Continue until the total allowance is exhausted
+1. Switch to Account 2 in MetaMask (the agent account)
+2. The UI will update to show the new account
+3. Go to "Agent Payment" section
+4. Enter recipient address
+5. Enter payment amount (within limits)
+6. Click "Send Payment"
+7. Transaction succeeds! ✅
 
 ### 5. Monitor & Revoke
 
+- Switch back to Account 1 (Owner)
 - View real-time agent status and remaining allowance
 - Click "Revoke Agent Access" to immediately stop all agent payments
 
-## 🔧 Contract Functions
+## 🔧 Smart Contract Functions
 
 ### Owner Functions
 
@@ -215,6 +190,7 @@ isAgent(address _address) // Check if address is the agent
 - **Dual Spending Limits**: Both per-transaction and total allowance caps
 - **Instant Revocation**: Owner can immediately stop all agent activity
 - **Balance Checks**: Contract validates sufficient funds before transfers
+- **Role Separation**: Clear distinction between owner and agent roles
 
 ## 🛠️ Tech Stack
 
@@ -223,13 +199,14 @@ isAgent(address _address) // Check if address is the agent
 - **Frontend**: Vanilla HTML/CSS/JavaScript
 - **Web3 Library**: Ethers.js v5.7.2
 - **Wallet**: MetaMask
+- **Deployment**: Vercel
 
 ## 📊 Contract Details
 
 - **Network**: Cronos Testnet
 - **Chain ID**: 338
 - **Contract Address**: `0xD3e45Fdbe76735cDcfCD0e6D386b62C84D54720c`
-- **Block Explorer**: [Cronos Testnet Explorer](https://explorer.cronos.org/testnet)
+- **Block Explorer**: [View Contract](https://explorer.cronos.org/testnet/address/0xD3e45Fdbe76735cDcfCD0e6D386b62C84D54720c)
 
 ## 🎨 UI Features
 
@@ -239,20 +216,39 @@ isAgent(address _address) // Check if address is the agent
 - Smooth animations and transitions
 - Color-coded status messages
 - Network auto-detection and switching
+- Account switching without page reload
 
-## 🧪 Testing
+## 🧪 Testing Instructions
 
-1. Deploy contract to Cronos Testnet
-2. Fund owner wallet with TCRO
-3. Configure a test agent address
-4. Deposit funds to contract
-5. Test agent payments within limits
-6. Verify allowance tracking
-7. Test revocation functionality
+### For Developers
 
-## 📝 Events
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/iamshreyash7/cronos-x402-spending-wallet.git
+   cd cronos-x402-spending-wallet
+   ```
 
-The contract emits the following events:
+2. **Open index.html in a local server**
+   ```bash
+   python -m http.server 5500
+   ```
+
+3. **Or deploy your own instance**
+   ```bash
+   vercel --prod
+   ```
+
+### For Judges/Testers
+
+1. Visit [https://cronos-x402-spending-wallet.vercel.app/](https://cronos-x402-spending-wallet.vercel.app/)
+2. Create two MetaMask accounts if you don't have them
+3. Get TCRO from [Cronos Faucet](https://cronos.org/faucet)
+4. Follow the usage guide above
+5. Test all features: configure, fund, pay, revoke
+
+## 📝 Smart Contract Events
+
+The contract emits the following events for transparency:
 
 ```solidity
 AgentConfigured(address indexed agent, uint256 totalAllowance, uint256 maxPerTx)
@@ -262,31 +258,51 @@ FundsDeposited(address indexed from, uint256 amount)
 FundsWithdrawn(address indexed owner, uint256 amount)
 ```
 
+## 🎥 Demo Video
+
+_Coming soon - Full walkthrough of all features_
+
+## 💡 Project Highlights
+
+- ✅ Fully functional smart contract on Cronos Testnet
+- ✅ Modern, intuitive web interface
+- ✅ Real-world use case for AI agent payments
+- ✅ Secure role-based access control
+- ✅ Production-ready deployment on Vercel
+- ✅ Complete documentation
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
 ## ⚠️ Disclaimer
 
-This project is for educational and experimental purposes. Use at your own risk. Always test thoroughly on testnet before considering mainnet deployment.
+This project is for educational and experimental purposes. Use at your own risk. Always test thoroughly on testnet before considering mainnet deployment. This is a hackathon submission for Cronos x402 Hackathon.
 
 ## 📄 License
 
-MIT License
+MIT License - see LICENSE file for details
 
-## 🔗 Links
+## 🔗 Resources
 
 - [Cronos Documentation](https://docs.cronos.org/)
 - [MetaMask Documentation](https://docs.metamask.io/)
 - [Ethers.js Documentation](https://docs.ethers.org/v5/)
-
-
-Built with ❤️ for the Cronos blockchain ecosystem
+- [Solidity Documentation](https://docs.soliditylang.org/)
 
 ## 👤 Author
 
 **Shreyash**
 - GitHub: [@iamshreyash7](https://github.com/iamshreyash7)
-- Website: [Your Portfolio URL]
+- Project: [Cronos x402 Spending Wallet](https://github.com/iamshreyash7/cronos-x402-spending-wallet)
+- Live Demo: [https://cronos-x402-spending-wallet.vercel.app/](https://cronos-x402-spending-wallet.vercel.app/)
 
 ---
+
+Built with ❤️ for the Cronos x402 Hackathon
