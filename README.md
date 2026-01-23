@@ -1,95 +1,284 @@
-Cronos x402 Spending-Limit Wallet 💳
+# Cronos x402 Spending Wallet 🤖💰
 
-A minimal demonstration of x402-style programmable payments adapted for Cronos EVM, showing how delegated agents can execute on-chain payments securely within predefined spending limits.
+A programmable spending wallet for autonomous AI agents on the Cronos blockchain. This smart contract system allows users to delegate spending authority to AI agents with customizable limits and constraints.
 
-⸻
+## 🌟 Features
 
-🚨 Problem
+- **Programmable Spending Limits**: Set total allowance and per-transaction limits for AI agents
+- **Secure Agent Management**: Configure, monitor, and revoke agent access at any time
+- **Real-time Dashboard**: Modern web interface to manage your wallet and agent configurations
+- **Transparent Operations**: All transactions are on-chain and verifiable
+- **MetaMask Integration**: Seamless connection with MetaMask wallet
+- **Cronos Testnet Ready**: Deployed and tested on Cronos Testnet
 
-Autonomous agents, services, and applications often need to execute on-chain payments.
-Giving full wallet access is unsafe ⚠️, while manual approvals break automation and scalability.
+## 🎯 Use Cases
 
-There is a strong need for programmable payment authorization that enables autonomy without compromising user funds.
+- Autonomous payment systems for AI agents
+- Automated recurring payments with spending caps
+- Safe delegation of wallet authority to scripts/bots
+- Testing AI agent payment capabilities in a controlled environment
 
-⸻
+## 🏗️ Architecture
 
-✅ Solution
+```mermaid
+graph TB
+    subgraph "User Interface"
+        A[Web Dashboard<br/>index.html]
+    end
+    
+    subgraph "Web3 Layer"
+        B[MetaMask Wallet]
+        C[Ethers.js Library]
+    end
+    
+    subgraph "Cronos Blockchain"
+        D[SpendingWallet Contract<br/>0xD3e4...720c]
+    end
+    
+    subgraph "Actors"
+        E[👤 Owner]
+        F[🤖 AI Agent]
+        G[💰 Recipients]
+    end
+    
+    A -->|Connect| B
+    A -->|Web3 Calls| C
+    C -->|JSON-RPC| D
+    
+    E -->|Configure Agent| D
+    E -->|Deposit Funds| D
+    E -->|Revoke Access| D
+    
+    F -->|Make Payments| D
+    D -->|Transfer CRO| G
+    
+    D -->|Events| A
+    
+    style D fill:#667eea,stroke:#764ba2,stroke-width:3px,color:#fff
+    style E fill:#48bb78,stroke:#38a169,stroke-width:2px,color:#fff
+    style F fill:#ed8936,stroke:#dd6b20,stroke-width:2px,color:#fff
+    style G fill:#4299e1,stroke:#3182ce,stroke-width:2px,color:#fff
+```
 
-This project implements a spending-limit based programmable wallet where a user can authorize an external agent to execute payments under strict constraints.
+### System Flow
 
-The wallet enforces:
-	•	👤 Who can spend (authorized agent)
-	•	💰 How much can be spent per transaction
-	•	🛑 Instant revocation by the owner
+```mermaid
+sequenceDiagram
+    participant Owner
+    participant Dashboard
+    participant Contract
+    participant Agent
+    participant Recipient
+    
+    Owner->>Dashboard: Connect MetaMask
+    Dashboard->>Contract: Deploy/Connect
+    
+    Owner->>Contract: setAgent(address, allowance, maxPerTx)
+    Contract-->>Dashboard: AgentConfigured Event
+    
+    Owner->>Contract: Deposit CRO
+    Contract-->>Dashboard: FundsDeposited Event
+    
+    Agent->>Contract: agentPay(recipient, amount)
+    Contract->>Contract: Check allowance & limits
+    Contract->>Recipient: Transfer CRO
+    Contract-->>Dashboard: AgentPayment Event
+    Contract-->>Dashboard: Update remaining allowance
+    
+    Owner->>Contract: revokeAgent()
+    Contract-->>Dashboard: AgentRevoked Event
+```
 
-This enables safe, automated, and agent-driven payments.
+### Smart Contract (`SpendingWallet.sol`)
 
-⸻
+The core smart contract provides:
+- Owner-controlled agent configuration
+- Allowance-based spending system
+- Per-transaction limits
+- Instant revocation capabilities
+- Direct CRO deposit support
 
-🔄 How It Works
-	1.	The user deploys and funds the wallet contract
-	2.	The user assigns an agent address and a maximum spending limit
-	3.	The agent executes payments only within the allowed limit
-	4.	The user can revoke the agent at any time
+### Frontend (`index.html`)
 
-This design cleanly separates payment authorization from payment execution 🔐.
+A modern, responsive web interface featuring:
+- Wallet connection via MetaMask
+- Agent configuration panel
+- Real-time status monitoring
+- Payment execution interface
+- Contract funding functionality
 
-⸻
+## 🚀 Quick Start
 
-🔗 x402 Relevance
+### Prerequisites
 
-This implementation follows the x402 payment model by decoupling authorization logic from execution logic.
+- [MetaMask](https://metamask.io) browser extension
+- Cronos Testnet TCRO tokens (get from [Cronos Faucet](https://cronos.org/faucet))
 
-Instead of granting full wallet control, users define programmable payment rules, while agents can only execute payments that satisfy those rules. This pattern is well-suited for autonomous services, APIs, and future AI-powered payment systems 🤖.
+### Deployment
 
-⸻
+1. **Deploy the Smart Contract**
+   ```bash
+   # Using Remix IDE or Hardhat
+   # Deploy SpendingWallet.sol to Cronos Testnet
+   ```
 
-📜 Smart Contract Overview
+2. **Update Contract Address**
+   ```javascript
+   // In index.html, update the CONTRACT_ADDRESS
+   const CONTRACT_ADDRESS = "YOUR_DEPLOYED_CONTRACT_ADDRESS";
+   ```
 
-The core contract is SpendingLimitWallet.sol, which includes:
-	•	Owner-controlled agent assignment
-	•	Per-transaction spending limit enforcement
-	•	Secure native token transfers
-	•	Emergency agent revocation
+3. **Launch the Frontend**
+   ```bash
+   # Serve the HTML file locally
+   python -m http.server 5500
+   # Or use any local server
+   ```
 
-The contract is intentionally minimal to clearly demonstrate x402 concepts in a hackathon-friendly MVP.
+4. **Access the Application**
+   ```
+   http://localhost:5500/index.html
+   ```
 
-⸻
+## 📖 Usage Guide
 
-🛠 What I Built / Modified
+### 1. Connect Your Wallet
 
-For the Cronos x402 PayTech Hackathon, this project adapts and simplifies an existing x402 payment reference implementation with the following contributions:
-	•	Adapted the x402 payment flow for Cronos EVM
-	•	Added a spending-limit based delegated wallet smart contract
-	•	Simplified the architecture for a solo-builder MVP
-	•	Refactored documentation for clarity and evaluation
+- Click "Connect Wallet" button
+- Approve MetaMask connection
+- Ensure you're on Cronos Testnet (Chain ID: 338)
 
-⸻
+### 2. Configure an AI Agent
 
-🚀 Deployment
+- Enter the agent's wallet address
+- Set total allowance (e.g., 10 CRO)
+- Set max per transaction (e.g., 2 CRO)
+- Click "Set Agent Configuration"
+- Confirm the transaction in MetaMask
 
-The SpendingLimitWallet contract can be deployed on Cronos EVM using tools such as Remix or Hardhat.
-A sample deployment can be used to demonstrate agent-based payment execution.
+### 3. Fund the Contract
 
-⸻
+- Enter the amount to deposit
+- Click "Deposit CRO"
+- Confirm the transaction
 
-📌 Attribution
+### 4. Agent Makes Payments
 
-This project is based on the open-source repository:
+The configured agent can now:
+- Call `agentPay(address to, uint256 amount)` function
+- Send payments up to the max per transaction limit
+- Continue until the total allowance is exhausted
 
-https://github.com/Now-Or-Never/solana-x402-payment
+### 5. Monitor & Revoke
 
-Original authors: Now-Or-Never / solship
-License: MIT
+- View real-time agent status and remaining allowance
+- Click "Revoke Agent Access" to immediately stop all agent payments
 
-The original implementation was adapted and modified for the Cronos x402 PayTech Hackathon.
+## 🔧 Contract Functions
 
-⸻
+### Owner Functions
 
-🌱 Future Improvements
-	•	ERC20 token support
-	•	Daily or time-based spending limits
-	•	Signature-based x402 payment policies
-	•	AI-powered autonomous payment agents
-	•	Frontend dashboard for agent management
+```solidity
+// Configure an AI agent
+setAgent(address _agent, uint256 _totalAllowance, uint256 _maxPerTx)
 
+// Revoke agent access
+revokeAgent()
+
+// Withdraw funds
+withdraw()
+withdrawAmount(uint256 amount)
+
+// Transfer ownership
+transferOwnership(address newOwner)
+```
+
+### Agent Functions
+
+```solidity
+// Make a payment (only callable by configured agent)
+agentPay(address payable to, uint256 amount)
+```
+
+### View Functions
+
+```solidity
+getAgentInfo() // Returns agent address, allowances, and limits
+getBalance() // Returns contract balance
+isAgent(address _address) // Check if address is the agent
+```
+
+## 🔒 Security Features
+
+- **Owner-only Configuration**: Only the wallet owner can set or revoke agents
+- **Agent-only Payments**: Only the configured agent can execute payments
+- **Dual Spending Limits**: Both per-transaction and total allowance caps
+- **Instant Revocation**: Owner can immediately stop all agent activity
+- **Balance Checks**: Contract validates sufficient funds before transfers
+
+## 🛠️ Tech Stack
+
+- **Smart Contract**: Solidity ^0.8.20
+- **Blockchain**: Cronos Testnet
+- **Frontend**: Vanilla HTML/CSS/JavaScript
+- **Web3 Library**: Ethers.js v5.7.2
+- **Wallet**: MetaMask
+
+## 📊 Contract Details
+
+- **Network**: Cronos Testnet
+- **Chain ID**: 338
+- **Contract Address**: `0xD3e45Fdbe76735cDcfCD0e6D386b62C84D54720c`
+- **Block Explorer**: [Cronos Testnet Explorer](https://explorer.cronos.org/testnet)
+
+## 🎨 UI Features
+
+- Modern gradient design with glassmorphism effects
+- Responsive layout for mobile and desktop
+- Real-time status updates
+- Smooth animations and transitions
+- Color-coded status messages
+- Network auto-detection and switching
+
+## 🧪 Testing
+
+1. Deploy contract to Cronos Testnet
+2. Fund owner wallet with TCRO
+3. Configure a test agent address
+4. Deposit funds to contract
+5. Test agent payments within limits
+6. Verify allowance tracking
+7. Test revocation functionality
+
+## 📝 Events
+
+The contract emits the following events:
+
+```solidity
+AgentConfigured(address indexed agent, uint256 totalAllowance, uint256 maxPerTx)
+AgentPayment(address indexed agent, address indexed to, uint256 amount)
+AgentRevoked(address indexed agent)
+FundsDeposited(address indexed from, uint256 amount)
+FundsWithdrawn(address indexed owner, uint256 amount)
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## ⚠️ Disclaimer
+
+This project is for educational and experimental purposes. Use at your own risk. Always test thoroughly on testnet before considering mainnet deployment.
+
+## 📄 License
+
+MIT License
+
+## 🔗 Links
+
+- [Cronos Documentation](https://docs.cronos.org/)
+- [MetaMask Documentation](https://docs.metamask.io/)
+- [Ethers.js Documentation](https://docs.ethers.org/v5/)
+
+
+Built with ❤️ for the Cronos blockchain ecosystem
