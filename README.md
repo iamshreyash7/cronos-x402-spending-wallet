@@ -260,7 +260,7 @@ FundsWithdrawn(address indexed owner, uint256 amount)
 
 ## 🎥 Demo Video
 
-_Coming soon - Full walkthrough of all features_
+https://drive.google.com/drive/folders/1QlrU8LBMzSPl06IL8E5cL3m75xtK6lqH
 
 ## 💡 Project Highlights
 
